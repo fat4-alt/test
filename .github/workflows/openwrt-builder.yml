@@ -1,4 +1,4 @@
-  # ============================================================
+# ============================================================
 # 1. 触发条件 (Triggers)
 # ============================================================
 name: Build OpenWrt Firmware
@@ -15,10 +15,10 @@ on:
 # 2. 全局环境变量 (Environment Variables) 
 # ============================================================
 env:
-  REPO_URL: https://github.com/hanwckf/immortalwrt-mt798x
-  REPO_BRANCH: openwrt-21.02
-  CONFIG_FILE: .config
-  DIY_SH: diy.sh
+  REPO_URL: https://github.com/immortalwrt/immortalwrt
+  REPO_BRANCH: openwrt-25.12
+  CONFIG_FILE: custom/0.config
+  DIY_SH: custom/diy_ppe.sh
   FREE_SPACE: true
   UPLOAD_FIRMWARE: true
   UPLOAD_RELEASE: true
@@ -59,13 +59,13 @@ jobs:
       env:
         DEBIAN_FRONTEND: noninteractive
       run: |
-        sudo bash -c 'bash <(curl -sL https://build-scripts.immortalwrt.eu.org/init_build_environment.sh)'
+        sudo bash -c 'bash <(curl -s https://build-scripts.immortalwrt.org/init_build_environment.sh)'
         sudo timedatectl set-timezone "$TZ"
         sudo mkdir -p /workdir
         sudo chown $USER:$GROUPS /workdir
 
     # --------------------------------------------------------
-    # 步骤 4：克隆 OpenWrt 源码 git clone -b $REPO_BRANCH --single-branch --filter=blob:none $REPO_URL openwrt 
+    # 步骤 4：克隆 OpenWrt 源码
     # --------------------------------------------------------
     - name: Clone source code
       working-directory: /workdir
@@ -84,13 +84,12 @@ jobs:
         chmod +x ./diy.sh
         ./diy.sh
         echo 'src-git qmodem https://github.com/fat4-alt/QModem.git;stable' >> feeds.conf.default
-        echo 'src-git small https://github.com/kenzok8/small' >> feeds.conf.default
         ./scripts/feeds update -a
         ./scripts/feeds install -a
         ./scripts/feeds update qmodem
         ./scripts/feeds install -a -p qmodem
         ./scripts/feeds install -a -f -p qmodem
-
+        
     # --------------------------------------------------------
     # 步骤 6：生成配置文件 (.config)
     # --------------------------------------------------------
@@ -140,5 +139,5 @@ jobs:
       uses: actions/upload-artifact@main
       if: steps.organize.outputs.status == 'success'
       with:
-        name: ImmortalWrt_firmware${{ env.DEVICE_NAME }}${{ env.FILE_DATE }}
+        name: OpenWrt-25.12_firmware${{ env.DEVICE_NAME }}${{ env.FILE_DATE }}
         path: ${{ env.FIRMWARE }}
