@@ -8,7 +8,7 @@ NET="target/linux/mediatek/filogic/base-files/etc/board.d/02_network"
 
 
 sed -i 's/192.168.1.1/192.168.6.1/g' package/base-files/files/bin/config_generate
-sed -i 's/ImmortalWrt/FZSWrt/g' package/base-files/files/bin/config_generate
+sed -i 's/ImmortalWrt/WMYWrt/g' package/base-files/files/bin/config_generate
 
 if [ -f feeds/luci/collections/luci/Makefile ]; then
     sed -i 's/luci-theme-argon/luci-theme-bootstrap/g' feeds/luci/collections/luci/Makefile
@@ -16,10 +16,10 @@ fi
 
 
 mkdir -p "$DTS_DIR"
-cp "$SRC/d.txt" "$DTS_DIR/mt7981b-fzs-5gcpe-p5.dts"
+cp "$SRC/d.txt" "$DTS_DIR/mt7981b-cmcc-xr30-nand.dts"
 
 
-grep -q "define Device/fzs_5gcpe-p5" "$MK" || cat "$SRC/f.txt" >> "$MK"
+grep -q "define Device/cmcc_xr30-nand" "$MK" || cat "$SRC/f.txt" >> "$MK"
 
 
 python3 - "$SRC/n.txt" "$NET" <<'PY'
