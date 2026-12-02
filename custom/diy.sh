@@ -1,31 +1,5 @@
 #!/bin/bash
-# ============================================================================
-# FZS 5GCPE P5 (MT7981B, 单 GMAC0 + MT7531 DSA, USB/5G 模组作 WAN)
-#
-# 本版决策（相对上一版「切到 OpenFi 6C 下游树」）：
-#   * 留在 workflow 克隆的 chasey-dev/immortalwrt-mt798x-rebase:25.12 原树，
-#     不做 git 切树、不改 REPO_URL / feeds / 其它仓库文件。
-#   * 由 diy.sh 内嵌生成「重写版 5119」补丁：把 OpenFi 6C 的稀疏 GMAC
-#     回送修正移植到 chasey 5110 应用后的上下文。
-#   * 放弃 sonic fullcone，改用本树原生 hnat/turboacc 体系的全锥
-#     （kmod-nft-fullcone + fw4 001 补丁，root/etc/config/firewall 里
-#      option fullcone 1 编译期默认开启，LuCI 防火墙有原生总开关）。
-#
-# 为什么必须重写 5119（实测，不是推测）：
-#   chasey 的 5110 比 OpenFi 版多了 u16 cdrt = 0;（chasey 保留 999-eth-58
-#   xfrm cdrt，OpenFi 删了它）、行号 +21/+35，且 WDMA to_ppd 段的缩进是
-#   tab+空格而非纯 tab。OpenFi 原版 5119 打到 chasey 源码上：
-#     Hunk #2 succeeded with fuzz 2, Hunk #5 FAILED  -> 1 out of 5 FAILED
-#   本版把 5 个 hunk 的上下文/删除行全部按 chasey 5110 重写，dry-run 5/5 通过。
-#
-# 5119 修的是什么（P5 为什么需要）：
-#   NETSYS V2 的 HNAT 用 4 位 sport，RX_DMA_GET_SPORT() 只解 3 位，
-#   WDMA 端口 8/9 与 PPE force-to-CPU 的回送包会被误判；同时把回送 skb
-#   从硬编码 MAC0 改成「选第一个真实存在的 GMAC」。缺了它，单 LAN 口 +
-#   USB WAN 的学习回送包回不到内核，FOE 永远不 BIND，只剩 CPU 软转发（限速）。
-#
-# 仓库文件（custom/d.txt、f.txt、n.txt、0.config、workflow）全部不改。
-# ============================================================================
+
 set -e
 
 # ---- 0. 路径 / 仓库布局兼容 ----------------------------------------------
