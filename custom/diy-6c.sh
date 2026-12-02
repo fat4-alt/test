@@ -1,30 +1,5 @@
 #!/bin/bash
-# ============================================================================
-# FZS 5GCPE P5 (MT7981B, 单 GMAC0 + MT7531 DSA, USB/5G 模组作 WAN)
-#
-# 目标：解决「单 LAN 口 + USB 5G 模组」下 HNAT 不 BIND、只能软转发被限速的问题。
-#
-# 方案：直接切到 tcpqueue/immortalwrt-openfi6c-25.12:25.12
-#       （chasey-dev 25.12 的下游，已合入 5119 稀疏 GMAC 回送修正、USB WAN
-#        自动识别、hnat-detect/rxppd 桥接，2026-09-12 实机验证 USB HNAT 可用）。
-#       这样 5119 不用自己移植，extdev 自研回送层整段废弃（它是给主线 mtk_ppe
-#       写的，叠到 mtk_hnat 树上会无限复位）。
-#
-# 为什么在 diy.sh 里切树：workflow 的 env REPO_URL 固定 chasey-dev，本轮要求
-# 「只改 custom/diy.sh，其他不变」，所以由脚本在 Load custom feeds 阶段完成切换。
-# 之后 workflow 照常 feeds update / mv custom/0.config -> .config / make defconfig。
-#
-# sonic fullcone 已放弃：本树原生 package/network/utils/fullconenat-nft 提供
-# kmod-nft-fullcone，fw4 的 001-firewall4-add-support-for-fullcone-nat.patch
-# 在 root/etc/config/firewall 里自带 option fullcone 1（默认开启），LuCI 防火墙
-# 页面有原生总开关。因此 diy.sh 不删包、不换补丁、不叠加 sonic 任何内容。
-# 注意：本补丁把 flow_offloading / flow_offloading_hw 设为 0 是刻意的——
-# mt798x 的加速引擎由 luci-app-turboacc-mtk 的 fastpath=mediatek_hnat 接管
-# （luci.turboacc 明确 hasFLOWOFFLOADING=false），WED/WHNAT 由 kconfig 提供。
-#
-# 仓库文件（custom/d.txt、f.txt、n.txt、0.config、workflow）全部不改；
-# 脚本只在编译工作区里生成/改写源码树文件。
-# ============================================================================
+
 set -e
 
 SRC="$GITHUB_WORKSPACE/custom"
