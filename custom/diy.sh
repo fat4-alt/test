@@ -16,10 +16,10 @@ fi
 
 
 mkdir -p "$DTS_DIR"
-cp "$SRC/d.txt" "$DTS_DIR/mt7981b-CMCC-xr30-nand.dts"
+cp "$SRC/d.txt" "$DTS_DIR/mt7981b-cmcc-xr30-nand.dts"
 
 
-grep -q "define Device/CMCC_xr30-nand" "$MK" || cat "$SRC/f.txt" >> "$MK"
+grep -q "define Device/cmcc_xr30-nand" "$MK" || cat "$SRC/f.txt" >> "$MK"
 
 
 python3 - "$SRC/n.txt" "$NET" <<'PY'
