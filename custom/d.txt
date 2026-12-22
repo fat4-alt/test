@@ -158,6 +158,7 @@
 	mtketh-ppd = "eth0.1";
 	mtketh-lan = "eth0";
 	mtketh-max-gmac = <1>;
+	ext-devices-prefix = "usb","wwan","rmnet","eth2","eth3","eth4","eth1";
 	status = "okay";
 };
 
