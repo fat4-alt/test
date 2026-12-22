@@ -1,1 +1,14 @@
-
+define Device/fzs_5gcpe-p5
+  DEVICE_VENDOR := FZS
+  DEVICE_MODEL := 5GCPE P5
+  DEVICE_DTS := mt7981-fzs-5gcpe-p5
+  DEVICE_DTS_DIR := $(DTS_DIR)/mediatek
+  SUPPORTED_DEVICES := fzs,5gcpe-p5
+  DEVICE_PACKAGES := $(MT7981_USB_PKGS)
+  UBINIZE_OPTS := -E 5
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  KERNEL_IN_UBI := 1
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += fzs_5gcpe-p5
