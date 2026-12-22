@@ -1,1 +1,5 @@
-
+	*fzs,5gcpe-p5*)
+		ucidef_set_interfaces_lan_wan "eth0.1" "eth0.2"
+		ucidef_add_switch "switch0" \
+			"2:lan" "3:wan" "6t@eth0"
+		;;
