@@ -18,7 +18,7 @@ env:
   REPO_URL: https://github.com/fat4-alt/immortalwrt-mt798x-2410
   REPO_BRANCH: 2410
   CONFIG_FILE: custom/0.config
-  DIY_SH: custom/diy-21.02.sh
+  DIY_SH: custom/diy-5.4.sh
   FREE_SPACE: true
   UPLOAD_FIRMWARE: true
   UPLOAD_RELEASE: true
